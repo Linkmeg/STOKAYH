@@ -1,0 +1,81 @@
+@font-face{font-family:Cairo;font-weight:500;font-display:swap;src:url(assets/fonts/cairo-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:900;font-display:swap;src:url(assets/fonts/cairo-arabic-900-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:900;font-display:swap;src:url(assets/fonts/cairo-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+
+:root{--wall:#090909;--paper:#f5f5f2;--ink:#0b0b0b;--muted:#777777;--line:#b8b8b8;--green:#0b0b0b;--w:min(100% - 48px,350px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--wall)}
+body{position:relative;font-family:Cairo,Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.6;min-height:100vh;
+  background:var(--wall);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-80px;z-index:-1;pointer-events:none;
+  background-image:url("assets/logo-light.png");background-repeat:no-repeat;background-position:center 42%;
+  background-size:min(78vw,760px) auto;filter:blur(24px);opacity:.18;transform:scale(1.12)}
+a{color:inherit;text-decoration:none}
+.stage{padding:0 0 max(36px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+
+/* ---------- الورق ---------- */
+.paper{position:relative;background:var(--paper);border-radius:22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 3px rgba(0,0,0,.12),0 26px 50px -22px rgba(0,0,0,.55)}
+.paper::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .12 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper>*{position:relative}
+
+/* ---------- التاج المعلّق ---------- */
+.hang{position:relative;width:var(--w);padding-top:150px}
+.strings{position:absolute;top:0;left:50%;width:300px;height:160px;margin-left:-150px;z-index:2;overflow:visible}
+.back{position:absolute;z-index:0;top:190px;bottom:-18px;left:30px;right:-18px;border-radius:22px;background:#050505;transform:rotate(2.6deg);transform-origin:50% 0;overflow:hidden;
+  box-shadow:0 26px 40px -22px rgba(0,0,0,.75)}
+.back span{display:none;position:absolute;right:20px;bottom:-14px;color:#f5f1e8;font:900 120px/1 Cairo,Arial,sans-serif;letter-spacing:-2px;direction:ltr;white-space:nowrap}
+.tag{z-index:1;padding:54px 22px 22px;text-align:center}
+.grommet{position:absolute!important;top:16px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#ffffff,#bdbdbd 60%,#4a4a4a);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.grommet::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#090909;box-shadow:inset 0 2px 3px rgba(0,0,0,.45)}
+.logo{display:block;width:200px;height:auto;margin:0 auto 10px}
+h1{font-size:24px;font-weight:900;margin:6px 0 16px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;padding:6px 22px 6px 18px;border-radius:99px;background:#f5f5f2;color:#0b0b0b;border:2px solid #0b0b0b;font-weight:900;font-size:17px;margin-bottom:20px}
+.wa[hidden]{display:none}
+.wa svg{width:22px}
+
+.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
+.icons a{width:92px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.icons i{width:64px;height:64px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .18s,color .18s,transform .18s}
+.icons svg{width:27px}
+.icons b{font-size:14px;font-weight:700}
+.icons a:active i{transform:scale(.94)}
+@media (hover:hover){.icons a:hover i{background:var(--ink);color:var(--paper)}}
+.icons a:focus-visible,.btn:focus-visible,.num:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:12px}
+
+.num{display:block;margin-top:22px;padding-top:16px;border-top:2px dashed var(--line)}
+.num small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.num bdi{font-size:23px;font-weight:700;letter-spacing:.8px;direction:ltr;display:inline-block}
+.brand{margin-top:10px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted)}
+
+/* ---------- البطاقات ---------- */
+.card{width:var(--w);margin-top:22px;padding:22px 20px 24px}
+.card h2{font-size:18px;font-weight:900;padding-bottom:10px;margin-bottom:14px;border-bottom:2px dashed var(--line)}
+.addr{font-size:15.5px;font-weight:500}
+.hours{margin:16px 0 18px;display:grid;gap:10px}
+.hours div{display:flex;flex-direction:column;padding:10px 14px;border:2px solid var(--ink);border-radius:14px}
+.hours dt{font-size:13px;font-weight:700;color:var(--muted)}
+.hours dd{font-size:16px;font-weight:900}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:900;font-size:16px}
+.btn svg{width:21px}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:6px 18px;border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:15px}
+.notes{list-style:none;padding:0;display:grid;gap:12px}
+.notes li{position:relative;padding-right:22px;font-size:15px;font-weight:500}
+.notes li::before{content:"";position:absolute;right:2px;top:.62em;width:8px;height:8px;background:var(--ink);border-radius:2px;transform:rotate(45deg)}
+.notes strong{font-weight:900}
+footer{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--muted)}
+
+@media (min-width:700px){
+  :root{--w:380px}
+  .back{left:50px;right:-44px}
+}
+@media (max-width:699px){
+  body::before{background-size:118vw auto;background-position:center 38%;filter:blur(18px);opacity:.16}
+}
+@media (prefers-reduced-motion:reduce){.icons i{transition:none}}
